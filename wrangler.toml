@@ -1,0 +1,15 @@
+name = "inbox-worker"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inbox-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Email routing is configured in the Cloudflare dashboard for the domain
+# Catch-all: *@yourdomain.com -> this Worker
+
+[vars]
+JWT_SECRET = "change-this-to-a-long-random-string"
+DOMAIN = "yourdomain.com"
